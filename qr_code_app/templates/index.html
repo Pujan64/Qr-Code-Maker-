@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Generator 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>QR Generator</h1>
+    
+    <div class="main-content">
+        <div class="form-section">
+            <form id="qrForm">
+                <div class="form-group">
+                    <label>Enter Text or URL</label>
+                    <input type="text" name="data" placeholder="Paste your link or text here..." required>
+                </div>
+                
+                <div class="range-group">
+                    <div class="form-group">
+                        <label>Dot Density</label>
+                        <input type="range" name="box_size" min="5" max="20" value="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Border Size</label>
+                        <input type="number" name="border" value="4" min="1" max="10">
+                    </div>
+                </div>
+                
+                <div class="color-group">
+                    <div class="form-group">
+                        <label>QR Color</label>
+                        <input type="color" name="fill_color" value="#000000">
+                    </div>
+                    <div class="form-group">
+                        <label>Background</label>
+                        <input type="color" name="back_color" value="#ffffff">
+                    </div>
+                </div>
+                
+
+            </form>
+        </div>
+        
+        <div class="preview-section">
+            <div id="result">
+                <div id="placeholder" style="color: rgba(255,255,255,0.5); text-align: center; padding: 2rem;">Enter text or URL to generate QR code</div>
+                <img id="qrImage" alt="Generated QR Code" style="display: none;">
+                <a id="downloadBtn" download="qr_code.png" style="display: none;">Download QR Code</a>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/static/script.js"></script>
+</body>
+</html>
